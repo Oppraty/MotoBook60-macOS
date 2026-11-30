@@ -60,7 +60,7 @@ The five kexts this build actually needs live in `/Library/Extensions`, not on t
 | `FanMode.kext` | Fan mode and DYTC via vendor ACPI `VPCW`/`VPCR`/`DYTC` |
 | `RazerSSTMicrophone.kext` | Internal digital mic over Intel DSP `8086:51CA` (see the mic caveat above) |
 | `RaplDiag.kext` | Read-only RAPL power-limit diagnostics |
-| `TccOffset.kext` | `tccoffset=2` thermal offset — **source not included**, binary not in this repo |
+| `TccOffset.kext` | `tccoffset=2` thermal offset — **source not included**; the tested binary is in `EFI/OC/Kexts/TccOffset.kext` |
 
 Use `install-custom-kexts.sh` to install the four available ones and rebuild the collection on your own machine. Deleting the shipped `.kc` after doing so is the correct outcome, not a problem.
 
