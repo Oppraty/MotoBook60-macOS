@@ -26,7 +26,7 @@ A working OpenCore EFI for the Motorola Moto Book 60 (machine type `83J7`), Inte
 
 **Known problems — verify before relying on them**
 - **Internal digital microphone is broken in this configuration.** The `MacPro7,1` profile fails microphone initialization with `0xe00002d5` (initial PM idle acknowledgement missing). A `MacBookPro16,4` configuration works, at noticeably lower scores. Fixing this on `MacPro7,1` is untested work.
-- **Sleep and wake are not safe.** Two vendor wake fixes caused UI freezes on this SKU, and display sleep stays unresolved. Do not close the lid and expect it to recover. Keep sleep disabled.
+- **True sleep and wake are not safe.** Repeated S3/Deep Idle and hibernation attempts reach EFI/Bootrom failure `0x1F`; keep system sleep disabled. Display-only sleep is stable: the screen turns off while macOS stays running, then keyboard/trackpad wake it. See [docs/sleep-findings.md](docs/sleep-findings.md).
 - **AirDrop is unverified.** No second Apple device was available, so no AirDrop claim can be made either way.
 - **CPU throttling is not fully explained.** Every benchmark reads `CPU LIMIT ICCMAX/PL4/OTHER`, a grouped reason rather than a specific register. Write-permission on the usual PL1/PL2/PL4 registers is not the answer here.
 - `hw.busfrequency` reports `400000000`; harmless in this build, not investigated further.
